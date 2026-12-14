@@ -1,0 +1,47 @@
+{
+  "_note": "复制成 machines.json 后按实际改。不要写真实 IP / 账户 / 密钥，只写角色和能力。",
+  "machines": [
+    {
+      "name": "笔记本",
+      "os": "macos",
+      "role": "commander",
+      "enabled": true,
+      "local_models": false,
+      "subscription_cli": false,
+      "always_on": false,
+      "ram_gb": 8
+    },
+    {
+      "name": "常驻机",
+      "os": "macos",
+      "role": "producer",
+      "enabled": true,
+      "local_models": true,
+      "subscription_cli": false,
+      "always_on": true,
+      "publish_lock": true,
+      "ram_gb": 8
+    },
+    {
+      "name": "算力机",
+      "os": "windows",
+      "role": "compute",
+      "enabled": true,
+      "local_models": true,
+      "subscription_cli": true,
+      "subscription_bot": true,
+      "always_on": true,
+      "ram_gb": 32
+    },
+    {
+      "name": "备用节点",
+      "os": "windows",
+      "role": "worker",
+      "enabled": false,
+      "local_models": false,
+      "subscription_cli": false,
+      "always_on": false,
+      "ram_gb": 16
+    }
+  ]
+}
