@@ -1,0 +1,223 @@
+{
+  "title": "算力调度局 · fleet-router",
+  "repo": "github.com/woofeast/fleet-router",
+  "scenes": [
+    {
+      "image": "cover-fixed-vertical.png",
+      "kicker": "",
+      "title": "算力调度局 · fleet-router",
+      "bullets": [],
+      "say": "手里有几台电脑，系统不一样，网络也不一样，能不能让它们互相借算力、共用一份记忆？这套开源 SKILL 叫算力调度局，英文名 fleet-router。",
+      "layout": "cover"
+    },
+    {
+      "image": "02b-split.png",
+      "kicker": "它解决两个问题",
+      "title": "一、跨设备跨系统\n二、多模型省 token",
+      "bullets": [
+        "macOS / Windows / 笔记本互联",
+        "本地 · 订阅 · 云端 · 按量计费"
+      ],
+      "say": "它先解决两个问题。第一，跨设备、跨系统：macOS、Windows、笔记本，只要接入同一个虚拟局域网，就能互相下命令。第二，自动按规则调用多台设备上的多个大模型：本地、订阅、云端、按量计费，把 token 花在刀刃上。"
+    },
+    {
+      "image": "02-mesh.png",
+      "kicker": "实测 · 跨设备",
+      "title": "三台不同系统\n在线互联",
+      "bullets": [
+        "本机发一条命令，目标机器执行",
+        "文件、命令、任务都落在目标机器"
+      ],
+      "terminal": {
+        "label": "实测输出（脱敏）",
+        "lines": [
+          "$ fleet.py probe",
+          "mini     macOS 15.7.9 arm64   OK",
+          "lenovo   Windows 11           OK",
+          "laptop   Windows 11           OK"
+        ]
+      },
+      "say": "先说跨设备。我们实测了三台不同系统的电脑：一台 macOS，两台 Windows。本机发一条命令，目标机器直接执行，文件、命令、任务都落在目标机器上。"
+    },
+    {
+      "image": "03-tiers.png",
+      "kicker": "四档通道",
+      "title": "四档通道\n按活选模型",
+      "bullets": [
+        "L0 本地模型",
+        "L1 订阅制 CLI",
+        "L2 云端订阅机器人",
+        "L3 按量计费强模型"
+      ],
+      "say": "再说省钱。fleet-router 把模型分成四档：L0 本地模型，L1 订阅制命令行，L2 云端订阅机器人，L3 按量付费的强模型。"
+    },
+    {
+      "image": "04-local.png",
+      "kicker": "L0 · 本地模型",
+      "title": "机械活\n交给本地",
+      "bullets": [
+        "批量改名 / 摘要 / 分类 / OCR",
+        "步骤明确、可校验、不需要权衡"
+      ],
+      "terminal": {
+        "label": "实测 · 跨机调用本地模型",
+        "lines": [
+          "$ fleet.py ask mini \"1+1=?\"",
+          "[mini] deepseek-r1:7b  ->  1+1=2",
+          "$ fleet.py ask lenovo \"1+1=?\"",
+          "[lenovo] gemma3:4b  7.0s  ->  1+1=2"
+        ]
+      },
+      "say": "L0 档，本地模型。批量改名、摘要、分类、OCR 这些步骤明确的机械活，交给本地模型，调用零成本。实测可以从本机调用 mini 和 lenovo 上的本地模型；但写文案、做判断，不交给它。"
+    },
+    {
+      "image": "05-subscription.png",
+      "kicker": "L1 · 订阅制 CLI",
+      "title": "包月订阅\n按周清零",
+      "bullets": [
+        "文案初稿 / 评审 / 创意扩写",
+        "单次调用边际成本为零"
+      ],
+      "terminal": {
+        "label": "实测 · 订阅 CLI",
+        "lines": [
+          "$ fleet.py grok \"1+1=?\"",
+          "[grok-4.7 via shim]  40.8s  ->  1+1=2"
+        ]
+      },
+      "say": "L1 档，订阅制命令行。包月订阅，额度按周或按月清零，单次调用边际成本为零，适合文案初稿、评审、创意扩写。实测订阅 CLI 可以正常调用。"
+    },
+    {
+      "image": "15-billing.png",
+      "kicker": "把账算清楚",
+      "title": "不用就是零成本\n说的是订阅额度",
+      "bullets": [
+        "本地模型：已装再用，不额外花钱",
+        "订阅额度：不用不退，硬凑是负收益",
+        "按量计费：按 token 收钱，只给判断类活"
+      ],
+      "say": "这里把账算清楚：本地模型已经装好，再用不额外花钱；包月订阅按周清零，不用也不会退钱，所以额度不用就是零成本；为了用满去硬造任务，反而浪费时间；按量计费的模型才按 token 收钱，只留给判断、代码和发布决策。"
+    },
+    {
+      "image": "06-cloud-robot.png",
+      "kicker": "L2 / L3",
+      "title": "L2 云端订阅\nL3 按量兜底",
+      "bullets": [
+        "L2 长文 / 方案评审，需要人点一下",
+        "L3 编排 / 代码 / 发布决策",
+        "前面几档都不合格时的兜底"
+      ],
+      "say": "L2 档，云端订阅机器人，适合长文和方案评审，需要人点一下。L3 档，按量付费的强模型，负责编排、代码、发布决策，或者前面都不合格时的兜底。"
+    },
+    {
+      "image": "12-rules.png",
+      "kicker": "省 token",
+      "title": "四条规则\n少做无用功",
+      "bullets": [
+        "机械活不上付费模型",
+        "一个任务只有一个写手",
+        "一个动作只在一台机器执行",
+        "任务卡只允许一个 running"
+      ],
+      "say": "那怎么省 token？四条规则：机械活不上付费模型；一个任务只有一个写手，不让两台机器各跑一遍；一个动作只在一台机器执行，同一张任务卡只允许一个 running；大文件不整篇塞进上下文，长会话换新会话。省 token 靠的是一次做对、少做无用功。"
+    },
+    {
+      "image": "08-cost.png",
+      "kicker": "真实代价",
+      "title": "143 万\ntoken 白烧",
+      "bullets": [
+        "同一件事，两台机器各跑一遍",
+        "一台失败，另一台又跑一遍",
+        "零产出"
+      ],
+      "say": "我们踩过一个坑：同一件事，一台机器失败了，另一台又跑一遍，一百四十三万输入 token 白烧，零产出。所以规则比模型更重要。"
+    },
+    {
+      "image": "09-memory.png",
+      "kicker": "共享记忆",
+      "title": "一份真账\n一个中枢",
+      "bullets": [
+        "长期记忆只写进唯一中枢",
+        "本机写入，另一台机器能搜到"
+      ],
+      "terminal": {
+        "label": "实测 · 共享记忆",
+        "lines": [
+          "$ python3 mem_hub.py status",
+          "version 0.18.1  memories 11",
+          "$ ssh mini search fleet-router",
+          "mini 搜到 3 条"
+        ]
+      },
+      "say": "还有共享记忆。每台机器本地各存一份，迟早对不上。fleet-router 只认一个中枢：所有机器把长期记忆写进同一个 dsh-mneme-serve，本机写入，另一台机器能搜到同一条。跨机共享记忆已经实测通过。"
+    },
+    {
+      "image": "10-pros.png",
+      "kicker": "优点",
+      "title": "实测通过\n才写进视频",
+      "bullets": [
+        "跨系统 · 跨网络",
+        "一套规则减少重复调用",
+        "共享记忆中枢",
+        "主要脚本零依赖、离线可用"
+      ],
+      "terminal": {
+        "label": "本轮实测",
+        "lines": [
+          "OK  3 台不同系统机器在线",
+          "OK  跨机执行命令",
+          "OK  跨机调用远端本地模型",
+          "OK  订阅 CLI 调用",
+          "OK  跨机读取共享记忆",
+          "OK  四档判定器 route.py"
+        ]
+      },
+      "say": "优点：跨系统、跨网络；一套规则减少重复调用；共享记忆；主要脚本零依赖、离线可用。这轮我们实测了三台不同系统电脑在线，跨机执行命令、跨机调用本地模型、跨机读取共享记忆，还有四档判定器，都通过。"
+    },
+    {
+      "image": "11-cons.png",
+      "kicker": "缺点与边界",
+      "title": "先看限制\n再决定装不装",
+      "bullets": [
+        "每台机器要配网络与 SSH",
+        "本地模型只适合机械活",
+        "首次配置有上手成本",
+        "云端与订阅要自己配账号密钥",
+        "是规则与判定器，不是全自动平台"
+      ],
+      "say": "缺点也说清楚：第一，要自己把每台机器接入网络、配好 SSH 或命令通道；第二，本地模型能力有限，只适合机械活；第三，首次配置有上手成本；第四，云端模型和订阅客户端要你自己配账号和密钥；第五，它是规则和判定器，不是开箱即用的全自动平台。"
+    },
+    {
+      "image": "13-fit.png",
+      "kicker": "适合谁",
+      "title": "适合什么环境\n部署这套 SKILL",
+      "bullets": [
+        "多台电脑 · 常开机器",
+        "系统混用 · 愿意用命令行",
+        "个人开发者 / 小团队",
+        "单机、零配置、企业级 SLA：不适合"
+      ],
+      "say": "适合谁？有多台电脑、家里或办公室有常开机器、系统混用、日常任务有一定规模，愿意用命令行或 DSH 的个人开发者、小团队。单机、完全不想配置、要求企业级稳定的场景，不建议上手。"
+    },
+    {
+      "image": "14-cta.png",
+      "kicker": "开源地址",
+      "title": "算力调度局\nfleet-router",
+      "bullets": [
+        "github.com/woofeast/fleet-router"
+      ],
+      "terminal": {
+        "label": "装上就能用",
+        "lines": [
+          "$ git clone git@github.com:woofeast/fleet-router.git",
+          "$ cp -R fleet-router/skills/fleet-router ~/.dsh/skills/"
+        ]
+      },
+      "say": "仓库在 GitHub：github.com/woofeast/fleet-router。装上之后，按规则派活。先收藏，之后再试。"
+    }
+  ],
+  "cover": "cover-fixed-vertical.png",
+  "voice": "kokoro:zf_xiaoxiao（AI每日快递柔和女声，speed 1.18）",
+  "images": "DSH Images（Qwen/Qwen-Image，3D / 动漫 / 手绘风格）",
+  "tests": "2026-12-14 实测：跨机执行、远端本地模型、订阅 CLI、跨机共享记忆、四档判定器"
+}

@@ -1,62 +1,150 @@
 {
-  "total": 60.97,
+  "title": "算力调度局 · fleet-router",
+  "repo": "github.com/woofeast/fleet-router",
+  "total": 171.06,
+  "fps": 25,
+  "size": "1080x1920",
+  "voice": "kokoro:zf_xiaoxiao（AI每日快递柔和女声，speed 1.18）",
+  "images": "DSH Images（Qwen/Qwen-Image，3D / 动漫 / 手绘风格）",
+  "cover": "cover-fixed-vertical.png",
+  "tests": "2026-12-14 实测：跨机执行、远端本地模型、订阅 CLI、跨机共享记忆、四档判定器",
   "scenes": [
     {
       "i": 0,
-      "chapter": "算力调度局",
-      "start": 0,
-      "dur": 8.0,
-      "say_len": 50
+      "kicker": "",
+      "title": "算力调度局 · fleet-router",
+      "image": "cover-fixed-vertical.png",
+      "dur": 8.89,
+      "say_len": 75,
+      "start": 0.0
     },
     {
       "i": 1,
-      "chapter": "第一档 · 本地模型",
-      "start": 7.998481,
-      "dur": 10.02,
-      "say_len": 58
+      "kicker": "它解决两个问题",
+      "title": "一、跨设备跨系统\n二、多模型省 token",
+      "image": "02b-split.png",
+      "dur": 13.58,
+      "say_len": 109,
+      "start": 8.44
     },
     {
       "i": 2,
-      "chapter": "第二档 · 订阅 CLI",
-      "start": 18.023401999999997,
-      "dur": 7.83,
-      "say_len": 51
+      "kicker": "实测 · 跨设备",
+      "title": "三台不同系统\n在线互联",
+      "image": "02-mesh.png",
+      "dur": 10.03,
+      "say_len": 75,
+      "start": 21.57
     },
     {
       "i": 3,
-      "chapter": "第三档 · 人工协作",
-      "start": 25.854036999999998,
-      "dur": 6.55,
-      "say_len": 39
+      "kicker": "四档通道",
+      "title": "四档通道\n按活选模型",
+      "image": "03-tiers.png",
+      "dur": 9.08,
+      "say_len": 67,
+      "start": 31.15
     },
     {
       "i": 4,
-      "chapter": "第四档 · 按量付费",
-      "start": 32.407574,
-      "dur": 6.93,
-      "say_len": 43
+      "kicker": "L0 · 本地模型",
+      "title": "机械活\n交给本地",
+      "image": "04-local.png",
+      "dur": 12.36,
+      "say_len": 94,
+      "start": 39.78
     },
     {
       "i": 5,
-      "chapter": "三条硬规矩",
-      "start": 39.332631,
-      "dur": 8.18,
-      "say_len": 53
+      "kicker": "L1 · 订阅制 CLI",
+      "title": "包月订阅\n按周清零",
+      "image": "05-subscription.png",
+      "dur": 10.19,
+      "say_len": 69,
+      "start": 51.68
     },
     {
       "i": 6,
-      "chapter": "真实代价",
-      "start": 47.515239,
-      "dur": 8.65,
-      "say_len": 59
+      "kicker": "把账算清楚",
+      "title": "不用就是零成本\n说的是订阅额度",
+      "image": "15-billing.png",
+      "dur": 14.56,
+      "say_len": 104,
+      "start": 61.43
     },
     {
       "i": 7,
-      "chapter": "一句话",
-      "start": 56.16542,
-      "dur": 7.58,
-      "say_len": 48
+      "kicker": "L2 / L3",
+      "title": "L2 云端订阅\nL3 按量兜底",
+      "image": "06-cloud-robot.png",
+      "dur": 10.6,
+      "say_len": 70,
+      "start": 75.54
+    },
+    {
+      "i": 8,
+      "kicker": "省 token",
+      "title": "四条规则\n少做无用功",
+      "image": "12-rules.png",
+      "dur": 15.43,
+      "say_len": 123,
+      "start": 85.69
+    },
+    {
+      "i": 9,
+      "kicker": "真实代价",
+      "title": "143 万\ntoken 白烧",
+      "image": "08-cost.png",
+      "dur": 9.04,
+      "say_len": 62,
+      "start": 100.66
+    },
+    {
+      "i": 10,
+      "kicker": "共享记忆",
+      "title": "一份真账\n一个中枢",
+      "image": "09-memory.png",
+      "dur": 13.46,
+      "say_len": 105,
+      "start": 109.26
+    },
+    {
+      "i": 11,
+      "kicker": "优点",
+      "title": "实测通过\n才写进视频",
+      "image": "10-pros.png",
+      "dur": 14.04,
+      "say_len": 95,
+      "start": 122.27
+    },
+    {
+      "i": 12,
+      "kicker": "缺点与边界",
+      "title": "先看限制\n再决定装不装",
+      "image": "11-cons.png",
+      "dur": 16.52,
+      "say_len": 117,
+      "start": 135.85
+    },
+    {
+      "i": 13,
+      "kicker": "适合谁",
+      "title": "适合什么环境\n部署这套 SKILL",
+      "image": "13-fit.png",
+      "dur": 12.75,
+      "say_len": 87,
+      "start": 151.92
+    },
+    {
+      "i": 14,
+      "kicker": "开源地址",
+      "title": "算力调度局\nfleet-router",
+      "image": "14-cta.png",
+      "dur": 6.84,
+      "say_len": 64,
+      "start": 164.22
     }
   ],
-  "file": "算力调度局-口播.mp4"
+  "cover_original": "cover-fixed.webp（1536×1024）",
+  "cover_vertical": "cover-fixed-vertical.png（1080×1920）"
 }
