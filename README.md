@@ -69,8 +69,8 @@
 `video/算力调度局-口播.mp4` —— **192.5 秒**竖版 1080×1920，**16 个场景**。开场用固定封面，内容按“它解决什么问题 → 跨设备实测 → 工具栈 → 四档通道与计费逻辑 → 共享记忆 → 优缺点与适用环境 → 开源地址”展开；实测结果以终端卡片呈现。
 
 - **固定封面**：`video/cover-fixed.webp`（原图 1536×1024）+ `video/cover-fixed-vertical.png`（9:16）
-- **配音**：本片口播使用 AI每日快递 的 Kokoro 柔和女声（`zf_xiaoxiao`，speed 1.18）；口播稿在 `video/script.json`
-- **配图**：15 张场景配图（3D / 动漫 / 手绘风格）由 DSH Images（Qwen/Qwen-Image）生成 + 1 张固定封面（9:16 适配），在 `video/assets/`
+- **配音**：本片口播使用 AI每日快递 的 Kokoro 柔和女声（`zf_xiaoxiao`，speed 1.18）；口播稿在 `skills/fleet-router/video/script.json`
+- **配图**：15 张场景配图（3D / 动漫 / 手绘风格）由 DSH Images（Qwen/Qwen-Image）生成 + 1 张固定封面（9:16 适配），在 `skills/fleet-router/video/assets/`
 - **过场**：每页图做慢速推拉（Ken Burns），场景间淡入淡出
 
 重新生成（跨设备可用，无本机硬编码路径）：
@@ -169,12 +169,12 @@ skills/fleet-router/
   scripts/mem_hub.py    多机共享记忆客户端（连唯一中枢，零依赖）
   scripts/gen_video.py  口播视频生成（自动探测依赖，跨设备可用）
   scripts/render.mjs    截图渲染器（随仓库自包含）
+  video/script.json     16 场口播与终端证据（随 SKILL 安装，可直接重新生成视频）
+  video/assets/         15 张场景配图 + 固定封面 9:16
 examples/
   STATUS.md             机器状态表模板
   machines.example.json 机器表模板
 video/
-  script.json           15 场口播与终端证据
-  assets/               15 张场景配图 + 固定封面 9:16
   cover-fixed.webp      固定封面原图（1536×1024）
   cover-fixed.png
   cover-fixed-vertical.png  固定封面 9:16（1080×1920）

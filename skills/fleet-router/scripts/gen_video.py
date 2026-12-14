@@ -25,6 +25,16 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 REPO_ROOT = ROOT.parents[2]
+
+
+def _default_script() -> str:
+    """优先用随 SKILL 安装的 video/script.json；兼容仓库根目录 video/ 的旧布局。"""
+    for p in (ROOT.parent / "video" / "script.json", REPO_ROOT / "video" / "script.json"):
+        if p.exists():
+            return str(p)
+    return str(ROOT.parent / "video" / "script.json")
+
+
 W, H = 1080, 1920
 FPS = 25
 END_PAD = 0.55
@@ -274,7 +284,7 @@ def combine(videos: list[Path], audios: list[Path], durs: list[float], out: Path
 def main() -> int:
     global FFMPEG, FFPROBE
     ap = argparse.ArgumentParser()
-    ap.add_argument("--script", default=str(REPO_ROOT / "video" / "script.json"))
+    ap.add_argument("--script", default=_default_script())
     ap.add_argument("--assets", default="")
     ap.add_argument("--out", default=str(ROOT / "build_video"))
     ap.add_argument("--ffmpeg", default="")
