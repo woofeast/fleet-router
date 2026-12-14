@@ -24,6 +24,17 @@ license: MIT
 
 **二、多模型分档调度，省 token。** 本地模型、订阅制 CLI、云端订阅、按量计费强模型各有所长。本 SKILL 用 `route.py` 按任务性质定档，再按机器表选执行主机，减少重复调用和返工。
 
+## 工具栈
+
+| 组件 | 用什么 |
+|---|---|
+| 网络 | **Tailscale**（虚拟局域网；节点之间直连或经中继） |
+| 共享记忆 | **mneme 的 `dsh-mneme-serve`**（HTTP + Bearer token，一个中枢、多个客户端） |
+| 本地模型 | **Ollama**（或 llama.cpp） |
+| 订阅 CLI | 例如 **Grok Build CLI** |
+| 云端模型 | DSH 里的模型 / 你的 API |
+| 调度与执行 | **DSH + SSH** |
+
 ---
 
 ## 0. 三条硬规矩
@@ -262,6 +273,10 @@ python3 scripts/mem_hub.py doc /abs/path/report.md "报告标题" "一句话摘�
 ### 适合什么环境
 
 - 有 2 台以上电脑，至少一台常开；
-- 系统混用（macOS / Windows）且愿意使用命令行或 DSH；
+- 系统混用（macOS / Windows），会用 Tailscale 或类似虚拟局域网，愿意使用命令行或 DSH；
 - 有重复性任务，按规则分派带来的 token 节省有意义；
 - 想给几台机器共用一份长期记忆。
+
+---
+
+> 目前免费开放测试，欢迎在 GitHub Issues 反馈测评；博主会跟进并改进。

@@ -334,7 +334,7 @@ def main() -> int:
                 raise SystemExit(f"缺少配音：{src}")
             shutil.copy2(src, wav)
         else:
-            tts_say(sc["say"], wav, voice)
+            tts_say(sc.get("say_tts") or sc["say"], wav, voice)
         wavs.append(wav)
         print(f"[{i + 1:02d}/{len(scenes)}] {sc.get('kicker', '').strip() or sc['title'][:18]}  "
               f"{probe_dur(wav):.2f}s", flush=True)

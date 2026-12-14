@@ -1,13 +1,13 @@
 {
   "title": "算力调度局 · fleet-router",
   "repo": "github.com/woofeast/fleet-router",
-  "total": 171.06,
+  "total": 192.51,
   "fps": 25,
   "size": "1080x1920",
   "voice": "kokoro:zf_xiaoxiao（AI每日快递柔和女声，speed 1.18）",
   "images": "DSH Images（Qwen/Qwen-Image，3D / 动漫 / 手绘风格）",
   "cover": "cover-fixed-vertical.png",
-  "tests": "2026-12-14 实测：跨机执行、远端本地模型、订阅 CLI、跨机共享记忆、四档判定器",
+  "tests": "2026-12-14 实测：3 台不同系统机器在线、跨机执行、远端本地模型、订阅 CLI、共享记忆、四档判定器（L0/L1/L2/L3）",
   "scenes": [
     {
       "i": 0,
@@ -38,111 +38,120 @@
     },
     {
       "i": 3,
-      "kicker": "四档通道",
-      "title": "四档通道\n按活选模型",
-      "image": "03-tiers.png",
-      "dur": 9.08,
-      "say_len": 67,
+      "kicker": "工具栈",
+      "title": "用什么搭？\n一张清单",
+      "image": "tools.png",
+      "dur": 16.42,
+      "say_len": 151,
       "start": 31.15
     },
     {
       "i": 4,
+      "kicker": "四档通道",
+      "title": "四档通道\n按活选模型",
+      "image": "03-tiers.png",
+      "dur": 9.02,
+      "say_len": 67,
+      "start": 47.12
+    },
+    {
+      "i": 5,
       "kicker": "L0 · 本地模型",
       "title": "机械活\n交给本地",
       "image": "04-local.png",
       "dur": 12.36,
       "say_len": 94,
-      "start": 39.78
-    },
-    {
-      "i": 5,
-      "kicker": "L1 · 订阅制 CLI",
-      "title": "包月订阅\n按周清零",
-      "image": "05-subscription.png",
-      "dur": 10.19,
-      "say_len": 69,
-      "start": 51.68
+      "start": 55.68
     },
     {
       "i": 6,
+      "kicker": "L1 · 订阅制 CLI",
+      "title": "包月订阅\n按周清零",
+      "image": "05-subscription.png",
+      "dur": 10.15,
+      "say_len": 69,
+      "start": 67.59
+    },
+    {
+      "i": 7,
       "kicker": "把账算清楚",
       "title": "不用就是零成本\n说的是订阅额度",
       "image": "15-billing.png",
       "dur": 14.56,
       "say_len": 104,
-      "start": 61.43
-    },
-    {
-      "i": 7,
-      "kicker": "L2 / L3",
-      "title": "L2 云端订阅\nL3 按量兜底",
-      "image": "06-cloud-robot.png",
-      "dur": 10.6,
-      "say_len": 70,
-      "start": 75.54
+      "start": 77.29
     },
     {
       "i": 8,
-      "kicker": "省 token",
-      "title": "四条规则\n少做无用功",
-      "image": "12-rules.png",
-      "dur": 15.43,
-      "say_len": 123,
-      "start": 85.69
+      "kicker": "L2 / L3",
+      "title": "L2 云端订阅\nL3 按量兜底",
+      "image": "06-cloud-robot.png",
+      "dur": 10.62,
+      "say_len": 70,
+      "start": 91.4
     },
     {
       "i": 9,
+      "kicker": "省 token",
+      "title": "四条规则\n少做无用功",
+      "image": "12-rules.png",
+      "dur": 15.38,
+      "say_len": 123,
+      "start": 101.57
+    },
+    {
+      "i": 10,
       "kicker": "真实代价",
       "title": "143 万\ntoken 白烧",
       "image": "08-cost.png",
       "dur": 9.04,
       "say_len": 62,
-      "start": 100.66
+      "start": 116.5
     },
     {
-      "i": 10,
+      "i": 11,
       "kicker": "共享记忆",
       "title": "一份真账\n一个中枢",
       "image": "09-memory.png",
       "dur": 13.46,
       "say_len": 105,
-      "start": 109.26
-    },
-    {
-      "i": 11,
-      "kicker": "优点",
-      "title": "实测通过\n才写进视频",
-      "image": "10-pros.png",
-      "dur": 14.04,
-      "say_len": 95,
-      "start": 122.27
+      "start": 125.1
     },
     {
       "i": 12,
-      "kicker": "缺点与边界",
-      "title": "先看限制\n再决定装不装",
-      "image": "11-cons.png",
-      "dur": 16.52,
-      "say_len": 117,
-      "start": 135.85
+      "kicker": "优点",
+      "title": "实测通过\n才写进视频",
+      "image": "10-pros.png",
+      "dur": 14.03,
+      "say_len": 95,
+      "start": 138.11
     },
     {
       "i": 13,
+      "kicker": "缺点与边界",
+      "title": "先看限制\n再决定装不装",
+      "image": "11-cons.png",
+      "dur": 16.51,
+      "say_len": 117,
+      "start": 151.69
+    },
+    {
+      "i": 14,
       "kicker": "适合谁",
       "title": "适合什么环境\n部署这套 SKILL",
       "image": "13-fit.png",
       "dur": 12.75,
       "say_len": 87,
-      "start": 151.92
+      "start": 167.76
     },
     {
-      "i": 14,
+      "i": 15,
       "kicker": "开源地址",
       "title": "算力调度局\nfleet-router",
       "image": "14-cta.png",
-      "dur": 6.84,
-      "say_len": 64,
-      "start": 164.22
+      "dur": 12.45,
+      "say_len": 109,
+      "start": 180.06
     }
   ],
   "cover_original": "cover-fixed.webp（1536×1024）",
