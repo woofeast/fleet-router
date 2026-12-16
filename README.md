@@ -135,6 +135,9 @@ git clone https://github.com/woofeast/fleet-router.git
 # 或 SSH
 git clone git@github.com:woofeast/fleet-router.git
 cp -R fleet-router/skills/fleet-router ~/.dsh/skills/
+# 把机器表/DSH provider 示例也放进已安装的 skill（SKILL.md 会引用 examples/）
+mkdir -p ~/.dsh/skills/fleet-router/examples
+cp -R fleet-router/examples/. ~/.dsh/skills/fleet-router/examples/
 ```
 
 之后在 DSH 里说「这个任务该派给哪台机器 / 共享记忆 / 记忆中枢」就会触发。
@@ -250,6 +253,8 @@ video/
   算力调度局-口播.mp4
   meta.json
 ```
+
+> `examples/` 在安装时复制到 `~/.dsh/skills/fleet-router/examples/`；仓库根的 `examples/` 是源文件。
 
 ## 纪律
 
