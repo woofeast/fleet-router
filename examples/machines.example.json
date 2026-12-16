@@ -1,5 +1,5 @@
 {
-  "_note": "复制成 machines.json 后按实际改。不要写真实 IP / 账户 / 密钥，只写角色和能力。",
+  "_note": "复制成 machines.json 后按实际改。不要写真实 IP / 账户 / 密钥。",
   "machines": [
     {
       "name": "笔记本",
@@ -20,7 +20,18 @@
       "subscription_cli": false,
       "always_on": true,
       "publish_lock": true,
-      "ram_gb": 8
+      "ram_gb": 8,
+      "models": [
+        {
+          "id": "deepseek-r1:7b",
+          "name": "deepseek-r1:7b",
+          "roles": [
+            "mechanical"
+          ],
+          "speed": "slow",
+          "note": "常驻机 8GB 小模型；只做轻量兜底，不写长文"
+        }
+      ]
     },
     {
       "name": "算力机",
@@ -31,7 +42,49 @@
       "subscription_cli": true,
       "subscription_bot": true,
       "always_on": true,
-      "ram_gb": 32
+      "ram_gb": 32,
+      "models": [
+        {
+          "id": "gemma3:4b-dsh",
+          "name": "gemma3 4B",
+          "roles": [
+            "mechanical"
+          ],
+          "speed": "fast",
+          "note": "机械活最快；不带 thinking"
+        },
+        {
+          "id": "qwen3:4b-dsh",
+          "name": "Qwen3-4B",
+          "roles": [
+            "tools",
+            "mechanical"
+          ],
+          "speed": "fast",
+          "note": "Qwen3-4B 本地·工具；短任务 think:false"
+        },
+        {
+          "id": "qwen3-vl:8b-dsh",
+          "name": "Qwen3-VL-8B",
+          "roles": [
+            "vision",
+            "tools"
+          ],
+          "speed": "medium",
+          "note": "Qwen3-VL-8B 本地·视觉工具；截图/OCR/读图"
+        },
+        {
+          "id": "qwen36-35b-uncensored:dsh",
+          "name": "Qwen3.6-35B",
+          "roles": [
+            "heavy",
+            "vision",
+            "tools"
+          ],
+          "speed": "slow",
+          "note": "Qwen3.6-35B 本地·重；CPU、22GB、串行、慢，最后手段；用完 stop"
+        }
+      ]
     },
     {
       "name": "备用节点",

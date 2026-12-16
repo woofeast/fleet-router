@@ -17,7 +17,7 @@
 |---|---|
 | 网络 | **Tailscale**（虚拟局域网；节点之间直连或经中继） |
 | 共享记忆 | **mneme 的 `dsh-mneme-serve`**（HTTP + Bearer token，一个中枢、多个客户端） |
-| 本地模型 | **Ollama**（或 llama.cpp） |
+| 本地模型 | **Ollama**（或 llama.cpp）；Lenovo 示例：Qwen3-4B / Qwen3-VL-8B / Qwen3.6-35B |
 | 订阅 CLI | 例如 **Grok Build CLI**（包月、按周清零） |
 | 云端模型 | DSH 里的模型 / 你的 API |
 | 调度与执行 | **DSH + SSH**（跨机执行命令、写文件、跑任务） |
@@ -41,7 +41,7 @@
 
 | 档 | 通道 | 成本 | 实测速度 | 适合 |
 |---|---|---|---|---|
-| **L0** | 本地已装模型（Ollama / llama.cpp） | 0 | 4B–7B：30s 起 | 改名、摘要、分类、OCR、格式转换 |
+| **L0** | 本地已装模型（Ollama / llama.cpp） | 0 | 4B–8B：快；35B：CPU 慢 | 改名、摘要、分类、OCR、短工具/截图；35B 只做长文/重活 |
 | **L1** | 订阅制 CLI（如 Grok Build CLI 的订阅 OAuth） | **0 增量**（包月周清零） | 问答 9–17s；120 字文案约 84s | 文案初稿、评审、创意扩写 |
 | **L2** | 云端订阅机器人 / 人工协作队列 | 0 增量 | 10–30 min（人在环） | 长文、方案评审、报价口径 |
 | **L3** | 按量计费强模型 | 按 token | 快 | 编排、工具循环、代码、发布决策 |
@@ -63,6 +63,51 @@
 | 按量计费 | 按 token 收费 | 不调用不扣费，用一次扣一次；只留给判断、代码、发布决策 |
 
 总规则：机械活不上付费模型；任务只有一个写手；动作只在一台机器执行；能一次做对就少返工。
+
+## 本地模型池 + Agent Teams（2026-12-16 增补）
+
+### 算力机本地模型（Lenovo 示例）
+
+| Ollama tag | DSH 显示名 | 能力 | 定位 |
+|---|---|---|---|
+| `qwen3:4b-dsh` | Qwen3-4B 本地·工具 | 文本 + 工具 | 短工具/结构化任务 |
+| `qwen3-vl:8b-dsh` | Qwen3-VL-8B 本地·视觉工具 | 文本 + 视觉 + 工具 | 截图/OCR/读图 |
+| `qwen36-35b-uncensored:dsh` | Qwen3.6-35B 本地·重（视觉/工具） | 文本 + 视觉 + 工具 | 长文/重活；CPU 慢，22GB，串行，最后手段 |
+| `gemma3:4b-dsh` | gemma3:4b-dsh（备用机械） | 文本 + 视觉 | 机械活最快（可选） |
+
+`route.py` 现在会给出“本地模型建议”：
+
+```bash
+python3 skills/fleet-router/scripts/route.py "识别这张截图里的文字" --machines examples/machines.example.json
+#   档位：L0 · 本地已装模型
+#   执行主机：算力机
+#   本地模型建议：Qwen3-VL-8B（vision）
+```
+
+注意：
+- Qwen3 系列短任务要显式 `think:false`（示例 provider 已设 `reasoningEfforts: false`）；否则可能先自言自语再空答。
+- 35B 在这台算力机上是 CPU 推理，22GB，98K context；一次只跑一个模型，用完 `ollama stop qwen36-35b-uncensored:dsh`，不要和 4B/VL 同时压。
+
+### 四机分工（示例）
+
+| 机器 | 角色 | 用法 |
+|---|---|---|
+| mac-air | 指挥 / Agent Teams Lead | DSH、`route.py`、任务板、ledger；8GB，不跑大模型 |
+| 算力机（Lenovo） | 本地模型池 + 共享记忆 + 知识库 | Qwen3-4B / VL-8B / 35B；`dsh-mneme-serve`；Grok shim |
+| laptop | GPU 爆发 | RTX 4060：`gpt-oss:20b` / `qwen3-vl:8b`；家庭窗口内 |
+| mini | 24h 常驻 / cron / relay | `deepseek-r1:7b`；定时与转发 |
+
+**共享的是长期记忆/知识库（mneme hub），不是物理内存池**：四台电脑的 RAM/显存各自独立；这里共享的是模型推理入口、远程执行能力和长期记忆。
+
+### Agent Teams
+
+- DSH 的 Agent Teams 是**会话级**：新会话默认关闭；在根 Session 的模型与推理等级菜单选 **使用智能体团队**，或在 profile 里设 `agent-team.defaultEnabled: true`。示例配置已设置。
+- 队友是 continuable subagent，共享同一工作目录和任务板；**不是远程成员**。跨机算力通过 DSH 远程 provider、SSH 或车队脚本调用。
+- 子代理可选模型由 `subagent-model-selection-settings.allowedModels` 控制；示例把 Lenovo 三个模型给了队友。Lead 仍可使用默认强模型。
+- 团队任务板/消息不是长期记忆；最终结论写 mneme hub。
+- 35B 重活只能串行，不要让两个队友同时调用；一个任务仍然只有一个写手。
+
+DSH profile 的完整示例见 [examples/dsh-provider.example.yml](examples/dsh-provider.example.yml)：复制到 `~/.dsh/profiles/desktop/cordis.patch.yml`（或合并 `providers`），重启 DSH 后新会话可见。**当前已打开的会话不会热加载新模型。**
 
 ## 视频
 
@@ -94,6 +139,8 @@ cp -R fleet-router/skills/fleet-router ~/.dsh/skills/
 
 之后在 DSH 里说「这个任务该派给哪台机器 / 共享记忆 / 记忆中枢」就会触发。
 
+要做“指挥机直接调 Lenovo 本地模型 + Agent Teams”，再把 `examples/dsh-provider.example.yml` 合并进 `~/.dsh/profiles/desktop/cordis.patch.yml`，重启 DSH；当前已打开的会话不会热加载新模型。
+
 ## 命令
 
 ```bash
@@ -101,7 +148,8 @@ cd skills/fleet-router/scripts
 
 python3 route.py "把 200 个文件按日期重命名"
 #   档位：L0 · 本地已装模型
-#   执行主机：常驻机（具备 local_models；常驻）
+#   执行主机：算力机
+#   本地模型建议：gemma3 4B（mechanical）
 
 python3 route.py "写今天的口播稿，120 字"
 #   档位：L1 · 订阅制 CLI
@@ -134,6 +182,20 @@ python3 mem_hub.py doc /abs/path/report.md "标题" "摘要"  # 登记文档指�
 
 > 这些是视频里出现的实测项；没有实测的能力不写进视频。L2/L3 的“按时段订阅/按量”调用需要你自己的账号和客户端，本仓库负责判定与规则。
 
+## 实测（2026-12-16 增补）
+
+| 项 | 结果 |
+|---|---|
+| `route.py` 本地模型建议 | 机械→gemma3 4B、视觉→Qwen3-VL-8B、工具→Qwen3-4B、重活→Qwen3.6-35B；4 类用例通过 ✅ |
+| 车队 `dispatch.py`（本仓库未包含）自动选型 | 机械/视觉/工具/重活/判断 5 类用例通过；`probe` 显示 Lenovo 4 个 worker READY ✅ |
+| Lenovo 模型实际推理 | **未测**：35B 当时被 Lenovo 本机 DSH 占用；本轮先交付配置、稍后再测，未打断当前任务 |
+| Agent Teams 队友 | 当前会话已开 Team；队友完成共享任务：laptop GPU `gpt-oss:20b` 230s / 6107MB / 答案 6（输出英文，`?` 编码问题待修）；mini 远端 DSH 20.1s / 答案 2 ✅ |
+| 共享记忆 | Lenovo 中枢 0.18.1、11 条；status / search 通过 ✅ |
+| DSH 新 provider / 默认团队模式 | 配置写入且 YAML 校验通过；**重启 DSH 后生效**；当前会话未热加载 |
+| laptop GPU `qwen3-vl:8b` | 测试长时间不返回，已中止并清理残留 runner；不作为可用结论 |
+
+> 说明：本轮只更新规则/配置/DSH profile，未重新渲染口播视频。Lenovo 的 Qwen3-4B / Qwen3-VL-8B / Qwen3.6-35B 推理测试需要在 Lenovo 上的 35B DSH 任务结束后再跑；命令见 `examples/machines.example.json` 与上文“本地模型池”一节。
+
 ## 优缺点与适合环境
 
 ### 优点
@@ -141,16 +203,21 @@ python3 mem_hub.py doc /abs/path/report.md "标题" "摘要"  # 登记文档指�
 - 跨系统、跨网络：一个虚拟局域网里，macOS 和 Windows 可以互相执行任务。
 - 省 token：四档规则 + 判定器，机械活不上付费模型；任务卡/状态防止重复执行。
 - 共享记忆：长期记忆只认一个中枢，本机写入，另一台能搜到。
-- 轻量：`route.py`、`mem_hub.py` 只用 Python 标准库；中枢可选。
+- 本地模型池：算力机上的 Qwen3-4B（工具）、Qwen3-VL-8B（视觉）、Qwen3.6-35B（重活）都能被 `route.py` 建议并被 DSH 远程 provider 选择。
+- 多智能体：DSH Agent Teams 让多个子代理共享任务板；子代理可选 Lenovo 本地模型，Lead 继续用强模型。
+- 轻量：`route.py`、`mem_hub.py` 只用 Python 标准库；35B 等本地模型由算力机自己跑。
 - 不绑定模型厂商：本地、订阅 CLI、云端、按量计费都可以接。
 
 ### 缺点与边界
 
 - 每台机器要自己接入网络并配好 SSH / 命令通道，首次配置有成本。
-- 本地模型只适合机械活；文案、选题、判断要升档。
+- 本地 4B/8B 只适合机械/工具/视觉；35B 重活在 CPU 上慢、占 22GB、必须串行；文案、选题、判断、发布仍要升档。
 - 云端模型与订阅 CLI 需要你自己准备账号和密钥。
 - 它是规则与判定器，不绑定具体执行器；实际调用由 DSH/agent 或你的脚本完成。
+- Agent Teams 是**单进程**协作：队友共享同一工作目录，不是远程成员；跨机算力要经过远程 provider/SSH/车队脚本。新加 provider 和“默认团队模式”需要重启 DSH 才生效。
+- 35B 与 4B/VL 不要同时压算力机；不要让两个队友同时调用 35B。
 - 共享记忆需要一台常开中枢；中枢离线时记忆接口会报错（这是故意的，避免静默写本地副本）。
+- 共享的是长期记忆/知识库，不是把四台机器的物理 RAM 合成一个内存池。
 - 不适合：单机、零配置、企业级高可用/SLA、要求开箱即用的全自动平台。
 
 ### 适合什么环境
@@ -158,14 +225,15 @@ python3 mem_hub.py doc /abs/path/report.md "标题" "摘要"  # 登记文档指�
 - 有 2 台以上电脑，至少一台常开；
 - 系统混用（macOS / Windows），会用 Tailscale 或类似虚拟局域网，愿意使用命令行或 DSH；
 - 有重复性任务，按规则分派带来的 token 节省有意义；
-- 想给几台机器共用一份长期记忆。
+- 想给几台机器共用一份长期记忆；
+- 想用 DSH Agent Teams 让多个子代理分工，并让子代理使用不同的本地模型。
 
 ## 文件
 
 ```
 skills/fleet-router/
   SKILL.md              完整规则（四档通道、任务排序、防重复、共享记忆、计费逻辑、优缺点）
-  scripts/route.py      派活判定器
+  scripts/route.py      派活判定器（含本地模型建议）
   scripts/mem_hub.py    多机共享记忆客户端（连唯一中枢，零依赖）
   scripts/gen_video.py  口播视频生成（自动探测依赖，跨设备可用）
   scripts/render.mjs    截图渲染器（随仓库自包含）
@@ -173,7 +241,8 @@ skills/fleet-router/
   video/assets/         15 张场景配图 + 固定封面 9:16
 examples/
   STATUS.md             机器状态表模板
-  machines.example.json 机器表模板
+  machines.example.json 机器表模板（含本地模型角色）
+  dsh-provider.example.yml  Lenovo 远端 provider + Agent Teams 配置模板
 video/
   cover-fixed.webp      固定封面原图（1536×1024）
   cover-fixed.png

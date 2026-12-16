@@ -1,0 +1,73 @@
+# DSH 远端本地模型 + Agent Teams 配置示例（2026-12-16）
+#
+# 用法：把下面的条目合并到 ~/.dsh/profiles/desktop/cordis.patch.yml 的顶层列表，
+# 把 <LENOVO_TAILNET_IP> 换成实际 Tailnet IP；如果该文件已经有 id: llm-pi-ai，
+# 只把 lenovo-local 合并进它的 config.providers，不要重复添加同一个 id。
+# 改完重启 DSH；新会话的模型选择器里会出现“Lenovo 本地 Ollama（共享算力）”。
+#
+# 例：python3 route.py "识别这张截图里的文字" --machines examples/machines.example.json
+# 会推荐算力机上的 Qwen3-VL-8B；下面三个模型对应 Lenovo 的：
+#   qwen3:4b-dsh              Qwen3-4B 本地·工具
+#   qwen3-vl:8b-dsh           Qwen3-VL-8B 本地·视觉工具
+#   qwen36-35b-uncensored:dsh Qwen3.6-35B 本地·重（视觉/工具）
+#
+- id: llm-pi-ai
+  name: "@deepseek-ai/dsh-llm-pi-ai"
+  config:
+    providers:
+      lenovo-local:
+        displayName: Lenovo 本地 Ollama（共享算力）
+        api: openai-completions
+        baseURL: http://<LENOVO_TAILNET_IP>:11434/v1
+        headers:
+          Authorization: Bearer ollama
+        compat:
+          supportsDeveloperRole: false
+          maxTokensField: max_tokens
+        models:
+          - id: qwen3:4b-dsh
+            name: Qwen3-4B 本地·工具
+            contextWindow: 98304
+            maxTokens: 4096
+            reasoningEfforts: false
+          - id: qwen3-vl:8b-dsh
+            name: Qwen3-VL-8B 本地·视觉工具
+            contextWindow: 98304
+            maxTokens: 4096
+            input:
+              - text
+              - image
+            reasoningEfforts: false
+          - id: qwen36-35b-uncensored:dsh
+            name: Qwen3.6-35B 本地·重（视觉/工具）
+            contextWindow: 98304
+            maxTokens: 4096
+            input:
+              - text
+              - image
+            reasoningEfforts: false
+          - id: gemma3:4b-dsh
+            name: gemma3:4b-dsh（备用机械）
+            contextWindow: 32768
+            maxTokens: 2048
+
+# 新 root Session 默认进入 Team 模式。当前会话/已有选择不会被覆盖。
+- id: agent-team
+  name: "@deepseek-ai/dsh-agent-team"
+  config:
+    maxTasks: 256
+    defaultEnabled: true
+
+# 允许 Team 成员（subagent）选 Lenovo 本地模型。provider id 要跟上面一致。
+# 如果保留这个白名单，成员只能在列出的模型里选；Lead 自己仍可用默认模型。
+- id: subagent-model-selection-settings
+  name: "@deepseek-ai/dsh-tool-subagent/model-selection-settings"
+  config:
+    enabled: true
+    allowedModels:
+      - provider: lenovo-local
+        model: "qwen3:4b-dsh"
+      - provider: lenovo-local
+        model: "qwen3-vl:8b-dsh"
+      - provider: lenovo-local
+        model: "qwen36-35b-uncensored:dsh"
